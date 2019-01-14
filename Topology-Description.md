@@ -35,14 +35,14 @@ The **port** attribute indicates the supervisor port that should be forwarded to
 
 **Services declaration example:**
 ```xml
-        <services>
-                <service name="dashboard" image="warpenguin.no-ip.org/dashboard:1.0" supervisor="true" port="8088"/>
-                <service name="logger"  image="warpenguin.no-ip.org/logger:1.0" supervisor="true" />
-                <service name="client1" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client2" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client3" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="server" image="warpenguin.no-ip.org/alpineserver:1.0" replicas="3" share="false"/>
-        </services>
+<services>
+      <service name="dashboard" image="warpenguin.no-ip.org/dashboard:1.0" supervisor="true" port="8088"/>
+      <service name="logger"  image="warpenguin.no-ip.org/logger:1.0" supervisor="true" />
+      <service name="client1" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
+      <service name="client2" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
+      <service name="client3" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
+      <service name="server" image="warpenguin.no-ip.org/alpineserver:1.0" replicas="3" share="false"/>
+</services>
 ```
 
 In this example (topology5.xml in the examples folder), we have two supervisors: the dashboard and the logger, notice that only the dashboard has a **port** attribute, this is because the logger does not communicate with the outside, hence that attribute is unecessary.
