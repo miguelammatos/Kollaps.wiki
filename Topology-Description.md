@@ -6,7 +6,7 @@ The xml description contains a graph that describes the desired network and its 
 
 The specification is composed of **services**, **bridges** and **links**.
 
-Services are a group of containers running the same Docker image, and correspond to the same term in Docker terminology.
+# Brigdes
 
 Bridges correspond to generic networking devices that can bridge together multiple links.
 Incoming connections on a link can be forwarded to any other link attached to the same bridge.
@@ -21,6 +21,10 @@ Bridges are specified with the **bridge** tag, and must have a unique name attri
 </bridges>
 ```
 
+# Services
+
+Services are a group of containers running the same Docker image, and correspond to the same term in Docker terminology.
+
 Services should use the **service** tag, and must be specified with attributes defining a unique **name**, and a valid Docker **image**. Optionally, the following attributes can also be specified, **replicas**, **command**, **share**, **supervisor** and **port**.
 
 The **replicas** attribute allows the user to specify how many replicas of the same service should be created, when absent this attribute defaults to 1.
@@ -31,7 +35,7 @@ The **share** attribute is a boolean value that only makes sense to use when the
 
 Finally the **supervisor** attribute is a boolean value that indicates that this service is a supervisor service. Supervisors are a plugin architecture for NEED that allow to extend experiment logic. 
 Examples of this are the provided dashboard and logger images.
-The **port** attribute indicates the supervisor port that should be forwarded to the outside network, so that users can interact with the supervisor even if the experiment runs on an isolated network.
+The **port** attribute indicates what port, the supervisor should expose to the outside network, so that users can interact with a given supervisor even if the experiment runs on an isolated network. (Note that not all supervisors expose ports)
 
 **Services declaration example:**
 ```xml
@@ -47,7 +51,9 @@ The **port** attribute indicates the supervisor port that should be forwarded to
 
 In this example (topology5.xml in the examples folder), we have two supervisors: the dashboard and the logger, notice that only the dashboard has a **port** attribute, this is because the logger does not communicate with the outside, hence that attribute is unecessary.
 
-Also _server_ is a replicated service hence the share attribute may apply, in this case however we want the all the replicas to have dedicated links attached to them so we set `share="false"`.
+Also _server_ is a replicated service hence the share attribute may apply, in this case however we want all the replicas to have dedicated links attached to them so we set `share="false"` (which is the default value).
+
+# Links
 
 Edges in the network graph should be specified using the **link** tag. By default links are unidirectional.
 A link must always have the following attributes, **origin**, **dest**, **latency**, **upload** and **network**.
