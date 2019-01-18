@@ -1,10 +1,23 @@
-NEED topology descriptions are written in xml.
+NEED topology descriptions are written in XML.
 
 You can find several examples in the examples/ folder of the repository.
 
 The xml description contains a graph that describes the desired network and its characteristics, as well as a description on how to execute the applications under experimentation.
 
-The specification is composed of **services**, **bridges** and **links**.
+The XML specification declares an **experiment**, which is composed of **services**, **bridges** and **links**.
+
+# Experiment
+The **experiment** tag is the parent of all other tags in the specification.
+An experiment requires only that you specify a **boot** attribute, that references a valid docker image of NEED.
+This image is used to bootstrap the experiment, and contains the emulation core code that will run in parallel with the applications and enforce the network characteristics.
+
+Example:
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<experiment boot="need:1.1">
+<experiment/>
+```
+
 
 # Brigdes
 
@@ -79,7 +92,7 @@ Finally the **download** attribute indicates that the current link should be **b
 The indicated capacity will be enforced to connections from dest to origin.
 It is important to note that internally to NEED all links are unidirectional, so declaring a link with the **download** attribute, will cause the creation of two identical links in oposite directions, that share the same attributes except for the bandwidth capacity.
 
-Full topology example:
+# Full topology example:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <experiment boot="need:1.1">
