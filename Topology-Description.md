@@ -27,7 +27,7 @@ The **replicas** attribute allows the user to specify how many replicas of the s
 
 The **command** attribute can be used to change the command (in Docker terminology) that is passed to the container. When absent the containers use their default command.
 
-The **share** attribute is a boolean value that only makes sense to use when there are multiple replicas. When set to true, it specifies that the replicas should share the same link attached to them. When set to false the links attached to the replicas are duplicated so that each replica gets its own link. This attribute defaults to true.
+The **share** attribute is a boolean value that only makes sense to use when there are multiple replicas. When set to true, it specifies that the replicas should share the link that is attached to them. This means that the link attached to the service is instead connected to an invisible bridge and each replica is then connected to this new bridge with an "infinite capacity", 0 latency link. This forces all replicas to share the specified link. When share is set to false, the link attached to the service is duplicated for each replica, meaning each replica gets an identical but separate link. This attribute defaults to false.
 
 Finally the **supervisor** attribute is a boolean value that indicates that this service is a supervisor service. Supervisors are a plugin architecture for NEED that allow to extend experiment logic. 
 Examples of this are the provided dashboard and logger images.
