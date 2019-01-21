@@ -118,5 +118,6 @@ It is important to note that internally to NEED all links are unidirectional, so
 </experiment>
 ```
 
-**TODO**: Link to a page descibing the optional dynamic section
+# Dynamic experiments
+Some aspects of the topolgy can be changed dynamically during the course of an experiment, for a reference on how to do so please read Section [[Dynamic Experiments|Dynamic-experiments]]
 
