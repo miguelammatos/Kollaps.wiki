@@ -100,4 +100,6 @@ If you have started an experiment (services report as "running" on the dashboard
 
 Specification of the topology description [[Topology Description|Topology-Description]]
 
+Rules for editing the output Docker Compose File [[Docker Compose File|Docker-compose-file]]
+
 Specification of dynamic experiments [[Dynamic Experiments|Dynamic-experiments]]
