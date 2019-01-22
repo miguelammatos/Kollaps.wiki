@@ -48,7 +48,7 @@ The **share** attribute is a boolean value that only makes sense to use when the
 
 Finally the **supervisor** attribute is a boolean value that indicates that this service is a supervisor service. Supervisors are a plugin architecture for NEED that allow to extend experiment logic. 
 Examples of this are the provided dashboard and logger images.
-The **port** attribute indicates what port, the supervisor should expose to the outside network, so that users can interact with a given supervisor even if the experiment runs on an isolated network. (Note that not all supervisors expose ports)
+The **port** attribute indicates what port the supervisor should expose to the outside network, so that users can interact with a given supervisor even if the experiment runs on an isolated network. (Note that not all supervisors expose ports)
 
 **Services declaration example:**
 ```xml
