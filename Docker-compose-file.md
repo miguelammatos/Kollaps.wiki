@@ -123,7 +123,7 @@ The **endpoint_mode** must not be changed from dnsrr. (dnsrr is the only way to 
 
 You can add more **environment** variables to the specification, however **NEED_UUID** must be present and unchanged.
 
-If your application requires to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a NEED container you can do ```$host server-$NEED_UUID``` to resolve the ip addresses of another service named server.
+If your application needs to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a NEED container you can do ```$host server-$NEED_UUID``` to resolve the ip addresses of another service named server.
 
 If you want to specify this within the XML description see the following example of a service declaration:
 ```xml
