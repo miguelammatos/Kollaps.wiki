@@ -1,9 +1,9 @@
 # Docker compose file
 
-The XML topology description has to be converted in to a Docker Compose file for deployment on a Swarm cluster.
-The ```NEEDdeploymentGenerator``` command does just that, it accepts as argument an XML topology description and outputs  to the standard output a Docker Compose file.
+The XML topology description has to be converted into a Docker Compose file for deployment on a Swarm cluster.
+The ```NEEDdeploymentGenerator``` command does just that, it accepts as argument an XML topology description and outputs to the standard output a Docker Compose file.
 
-The output Docker compose file can be costumized to meet the requirements of deploying certain applications, like adding environment variables, attaching volumes, etc.
+The output Docker compose file can be customized to meet the requirements of deploying certain applications, like adding environment variables, attaching volumes, etc.
 
 You can modify/append almost any field that is allowed by the Docker Swarm Compose file specification, however, in order for NEED to work correctly some fields must not be modified.
 
@@ -96,7 +96,7 @@ networks:
 At the top level, the Compose file specifies **services**, **configs** and **networks**.
 
 ## Services
-The services that were declared in the XML file have a 1 to 1 relationship with the services in the Docker Compose file.
+The services that were declared in the XML file have a 1:1 relationship with the services in the Docker Compose file.
 
 There is one extra service, the **bootstrapper**, which is responsible for launching NEED.
 This service should not be modified.
