@@ -20,9 +20,9 @@ $docker swarm init
 $pip wheel --no-deps . .
 $pip install need-1.1-py3-none-any.whl
 ```
-Installing the python package will give you access to the NEEDdeploymentGenerator command to translate need topology descritions into Docker Swarm Compose files on your local machine.
+Installing the python package will give you access to the NEEDdeploymentGenerator command to translate need topology descriptions into Docker Swarm Compose files on your local machine.
 
-You also need to build the need docker image, to do so execute on this folder:
+You also need to build the need docker image. To do so execute on this folder:
 ```
 $docker build --rm -t need:1.1 .
 ```
@@ -32,7 +32,7 @@ Some simple experiment examples are available in the examples folder.
 
 These experiments use images that are available in https://github.com/joaoneves792/NEED_Images
 
-Before proceding you should build all the images in the folder "samples_need_1_1/" of the above repo.
+Before proceeding you should build all the images in the folder "samples_need_1_1/" of the above repo.
 
 To avoid changing the xml example files the images should be built with the following tags:
 
@@ -82,7 +82,7 @@ and http://127.0.0.1:8088/stop with a basic tool such as curl.
 
 After the dashboard initializes you have to wait until all services report Ready.
 
-Then you can start the experiment, this will launch the applications inside the containers.
+Then you can start the experiment by clicking 'Start'. This will launch the applications inside the containers.
 
 Stopping an experiment will stop the applications and ensure a clean shutdown of need.
 
@@ -94,7 +94,7 @@ $docker stack rm 5
 ## Note
 Removing the containers without cleanly stopping the experiment can potentially trigger a kernel memory corruption bug, leading to system instability!
 
-If you have started an experiment (services report as "running" on the dashboard) allways stop it through the dashboard before removing the containers.
+If you have started an experiment (services report as "running" on the dashboard) always stop it through the dashboard before removing the containers.
 
 ## Next steps:
 
