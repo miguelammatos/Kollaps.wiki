@@ -36,7 +36,7 @@ Bridges are specified with the **bridge** tag, and must have a unique name attri
 
 # Services
 
-Services are a group of containers running the same Docker image, and correspond to the same term in Docker terminology.
+Services are a group of containers running the same Docker image, and correspond to the same term ("service") in Docker terminology.
 
 Services should use the **service** tag, and must be specified with attributes defining a unique **name**, and a valid Docker **image**. Optionally, the following attributes can also be specified, **replicas**, **command**, **share**, **supervisor** and **port**.
 
@@ -62,9 +62,9 @@ The **port** attribute indicates what port the supervisor should expose to the o
 </services>
 ```
 
-In this example (topology5.xml in the examples folder), we have two supervisors: the dashboard and the logger, notice that only the dashboard has a **port** attribute, this is because the logger does not communicate with the outside, hence that attribute is unecessary.
+In this example (topology5.xml in the examples folder), we have two supervisors: the dashboard and the logger. Notice that only the dashboard has a **port** attribute, this is because the logger does not communicate with the outside, hence that attribute is unnecessary.
 
-Also _server_ is a replicated service hence the share attribute may apply, in this case however we want all the replicas to have dedicated links attached to them so we set `share="false"` (which is the default value).
+Also _server_ is a replicated service, hence the share attribute may apply, in this case however we want all the replicas to have dedicated links attached to them so we set `share="false"` (which is the default value).
 
 # Links
 
@@ -73,14 +73,14 @@ A link must always have the following attributes, **origin**, **dest**, **latenc
 
 The **origin** and **dest** attributes must be filled with valid names that correspond to previously declared **services** or **bridges**.
 
-The **upload** attribute must be filled with a value for bandwidth capacity. The following units are accepted bps, Kbps, Mbps and Gbps.
+The **upload** attribute must be filled with a value for bandwidth capacity. The following units are accepted: bps, Kbps, Mbps and Gbps.
 This bandwidth capacity applies to connections from the origin to the destination.
 
 The **latency** attribute must be filled with an integer latency value specified in milliseconds.
 
 The **network** attribute must be filled with the name of an already existing Docker network with Swarm scope, that must be available at all nodes in the Swarm cluster. Services attached to this link will be attached to the network it specifies.
 
-_Its important to note that in the current version of NEED, support for multiple networks is not yet implemented. This link attribute is present for supporting future developments._
+_It's important to note that in the current version of NEED, support for multiple networks is not yet implemented. This link attribute is present for supporting future developments._
 
 Optionally a link can also be specified with the following additional attributes,**drop**, **jitter** and **download**.
 
@@ -90,7 +90,7 @@ The **jitter** attribute should be filled with a float value indicating a standa
 
 Finally the **download** attribute indicates that the current link should be **bidirectional**, and should be filled with a bandwidth capacity in the same way as the upload attribute.
 The indicated capacity will be enforced to connections from dest to origin.
-It is important to note that internally to NEED all links are unidirectional, so declaring a link with the **download** attribute, will cause the creation of two identical links in oposite directions, that share the same attributes except for the bandwidth capacity.
+It is important to note that internally to NEED, all links are unidirectional, so declaring a link with the **download** attribute will cause the creation of two identical links in opposite directions that share the same attributes except for the bandwidth capacity.
 
 # Full topology example:
 ```xml
@@ -119,5 +119,5 @@ It is important to note that internally to NEED all links are unidirectional, so
 ```
 
 # Dynamic experiments
-Some aspects of the topolgy can be changed dynamically during the course of an experiment, for a reference on how to do so please read Section [[Dynamic Experiments|Dynamic-experiments]]
+Some aspects of the topology can be changed dynamically during the course of an experiment, for a reference on how to do so please read Section [[Dynamic Experiments|Dynamic-experiments]]
 
