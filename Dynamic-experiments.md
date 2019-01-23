@@ -53,16 +53,16 @@ An example XML topology description with a dynamic section follows:
 </experiment>
 ```
 
-In this experiment 3 clients and 3 servers are scheduled to join at second 0.0, and to crash/leave at second 60.0.
+In this experiment, 3 clients and 3 servers are scheduled to join at second 0.0, and to crash/leave at second 60.0.
 At seconds 10.0 and 20.0 the properties of some links are modified.
 
 ## Schedule actions
 
-You can **schedule** a **service** to **join**,**leave** or **crash** at specific moments in time.
+You can **schedule** a **service** to **join**, **leave** or **crash** at specific moments in time.
 
 To do so create a ```<schedule>``` tag with the name of the service on the **name** attribute, an instant in time since the starting of an experiment on the **time** attribute, and the name of the action to be executed on the **action** attribute.
 
-Optionally you can specify an **ammount** of replicas on which the action should be taken.
+Optionally you can specify an **amount** of replicas on which the action should be taken.
 
 The following table displays possible **actions** and their meaning.
 
@@ -74,7 +74,7 @@ The following table displays possible **actions** and their meaning.
 
 When you schedule an action for a given service, the **replicas** attribute of the **service** declaration is ignored.
 
-Instead the number of replicas will vary according to the ammount of joins and leave/crashes that are specified.
+Instead the number of replicas will vary according to the amount of joins and leave/crashes that are specified.
 
 Also you can specify a **reuse** attribute when declaring a service, that specifies whether ip addresses of containers that crashed/left should be reused by newly joined replicas. (default is true)
 
@@ -82,7 +82,7 @@ Also you can specify a **reuse** attribute when declaring a service, that specif
 
 You can **schedule** the properties of a **link** to change at a given point in time.
 
-To do so create a ```<schedule>``` tag with the origin and the destination of an **existing** link in the **orig** and **dest** attributes, and an instant in time since the beginning of the experiment in the **time** attribute.
+To do so, create a ```<schedule>``` tag with the origin and the destination of an **existing** link in the **orig** and **dest** attributes, and an instant in time since the beginning of the experiment in the **time** attribute.
 
 All of the properties of a link can be changed using the same attributes that are used in the declaration of a link.
 
