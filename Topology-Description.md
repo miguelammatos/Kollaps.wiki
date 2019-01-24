@@ -9,7 +9,6 @@ The XML specification declares an **experiment**, which is composed of **service
 # Experiment
 The **experiment** tag is the parent of all other tags in the specification.
 An experiment requires only that you specify a **boot** attribute, that references a valid docker image of NEED.
-This image is used to bootstrap the experiment, and contains the emulation core code that will run in parallel with the applications and enforce the network characteristics.
 
 Example:
 ```xml
@@ -17,6 +16,21 @@ Example:
 <experiment boot="need:1.1">
 <experiment/>
 ```
+
+The NEED image specified in the boot attribute contains the emulation core program that will execute in parallel with every service.
+There will be one emulation core instance for every service replica declared in the experiment.
+
+The emulation core is responsible for performing the emulation in a decentralized fashion, and will enforce the network characteristics at every service container using Linux tc (see man 8 tc).
+
+To bootstrap an experiment, a service called bootstrapper will be created, using the NEED image, with a replica at each physical node in the Swarm cluster.
+
+This service will then create an higher privileged container, called "god", at each node in the Swarm cluster, using the same NEED image.
+The god container has enough privileges to inject the emulation core instances in the network namespace of other containers, allowing them to monitor and adjust the network at each container, while executing inside the god container.
+
+The god containers will be assigned random names, and **are not services** in the Swarm, but rather standalone containers.
+God containers will however terminate once the experiment stack is removed.
+
+You can see the logs of the locally executed emulation cores by checking the logs of the local god container.
 
 
 # Brigdes
