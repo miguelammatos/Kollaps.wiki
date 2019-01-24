@@ -103,6 +103,7 @@ This service should not be modified.
 
 Also, you should not add more services.
 If you do, they will not be considered in the emulation. (They will not be part of the emulated topology, even though they might be reachable from other services).
+This is because the emulation core, once started, will configure itself from the XML topology description, therefore ignoring any services that are not specified there.
 
 You can add any extra configuration to a service provided that the following configurations remain the same:
 
