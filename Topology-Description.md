@@ -56,7 +56,7 @@ Services should use the **service** tag, and must be specified with attributes d
 
 The **replicas** attribute allows the user to specify how many replicas of the same service should be created, when absent this attribute defaults to 1.
 
-The **command** attribute can be used to change the command (in Docker terminology) that is passed to the container. When absent the containers use their default command.
+The **command** attribute can be used to override the command (in Docker terminology) that is passed to the container. When absent the containers use their default command.
 
 The **share** attribute is a boolean value that only makes sense to use when there are multiple replicas. When set to true, it specifies that the replicas should share the link that is attached to them. This means that the link attached to the service is instead connected to an invisible bridge and each replica is then connected to this new bridge with an "infinite capacity", 0 latency link. This forces all replicas to share the specified link. When share is set to false, the link attached to the service is duplicated for each replica, meaning each replica gets an identical but separate link. This attribute defaults to false.
 
