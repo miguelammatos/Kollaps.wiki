@@ -4,11 +4,9 @@ The XML topology description allows for an extra section called **dynamic**.
 
 In this section you can **schedule** changes to occur during the experiment.
 
-You can specify **actions** to be taken on **services**.
+You can specify **actions** to be taken on **services**, **links** and **bridges**.
 
 And you can schedule changes to **link** properties.
-
-At present (NEED v1.1) it is not possible to modify the topology itself, but such features are planned for future versions.
 
 An example XML topology description with a dynamic section follows:
 
@@ -45,6 +43,10 @@ An example XML topology description with a dynamic section follows:
                 <schedule origin="client2" dest="s1" time="20.0" latency="10"/>
                 <schedule origin="s1" dest="client2" time="20.0" latency="10"/>
 
+                <schedule origin="client3" dest="s1" time="30.0" action="leave"/>
+                <schedule origin="client3" dest="s2" latency="10.0" upload="100Mbps" time="32.0" action="join"/>
+                <schedule name="s2" time="59.0" action="leave"/>
+
                 <schedule name="client1" time="60.0" action="crash"/>
                 <schedule name="client2" time="60.0" action="crash"/>
                 <schedule name="client3" time="60.0" action="crash"/>
@@ -55,22 +57,23 @@ An example XML topology description with a dynamic section follows:
 
 In this experiment, 3 clients and 3 servers are scheduled to join at second 0.0, and to crash/leave at second 60.0.
 At seconds 10.0 and 20.0 the properties of some links are modified.
+At seconds 30, 32, and 59, the topology changes. First by removing a link, then by adding a new one, and then by removing a bridge.
 
 ## Schedule actions
 
-You can **schedule** a **service** to **join**, **leave** or **crash** at specific moments in time.
+You can **schedule** a **service** to **join**, **leave** or **crash** at specific moments in time. You can schedule a **link** or **bridge** to **join** or **leave** at specific moments in time.
 
-To do so create a ```<schedule>``` tag with the name of the service on the **name** attribute, an instant in time since the starting of an experiment on the **time** attribute, and the name of the action to be executed on the **action** attribute.
+To do so, for a service or bridge, create a ```<schedule>``` tag with the name of the service/bridge on the **name** attribute, an instant in time since the starting of an experiment on the **time** attribute, and the name of the action to be executed on the **action** attribute. For links, instead of providing the name attribute, provide an **origin** and a **dest**.
 
-Optionally you can specify an **amount** of replicas on which the action should be taken.
+For services, you can optionally specify an **amount** of replicas on which the action should be taken.
 
 The following table displays possible **actions** and their meaning.
 
-| action | meaning |
-| ------ | ------- |
-| join | Start the application |
-| leave | Send a SIGINT to the application |
-| crash | Send a SIGKILL to the application |
+| action | meaning for services | meaning for bridges/links |
+| ------ | ------- | ------- |
+| join | Start the application | Add to topology |
+| leave | Send a SIGINT to the application | Remove from topology |
+| crash | Send a SIGKILL to the application | n/a |
 
 When you schedule an action for a given service, the **replicas** attribute of the **service** declaration is ignored.
 
