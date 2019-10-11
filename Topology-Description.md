@@ -1,6 +1,6 @@
-NEED topology descriptions are written in XML.
+Kollaps topology descriptions are written in XML.
 
-You can find several examples in the examples/ folder of the repository.
+You can find several examples in the 'examples/' folder of the repository.
 
 The xml description contains a graph that describes the desired network and its characteristics, as well as a description on how to execute the applications under experimentation.
 
@@ -8,23 +8,23 @@ The XML specification declares an **experiment**, which is composed of **service
 
 # Experiment
 The **experiment** tag is the parent of all other tags in the specification.
-An experiment requires only that you specify a **boot** attribute, that references a valid docker image of NEED.
+An experiment requires only that you specify a **boot** attribute, that references a valid docker image of Kollaps.
 
 Example:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
-<experiment boot="need:1.1">
+<experiment boot="kollaps:1.0">
 <experiment/>
 ```
 
-The NEED image specified in the boot attribute contains the emulation core program that will execute in parallel with every service.
+The Kollaps image specified in the boot attribute contains the emulation core program that will execute in parallel with every service.
 There will be one emulation core instance for every service replica declared in the experiment.
 
 The emulation core is responsible for performing the emulation in a decentralized fashion, and will enforce the network characteristics at every service container using Linux tc (see man 8 tc).
 
-To bootstrap an experiment, a service called bootstrapper will be created, using the NEED image, with a replica at each physical node in the Swarm cluster.
+To bootstrap an experiment, a service called bootstrapper will be created, using the Kollaps image, with a replica at each physical node in the Swarm cluster.
 
-This service will then create an higher privileged container, called "god", at each node in the Swarm cluster, using the same NEED image.
+This service will then create an higher privileged container, called "god", at each node in the Swarm cluster, using the same Kollaps image.
 The god container has enough privileges to inject the emulation core instances in the network namespace of other containers, allowing them to monitor and adjust the network at each container, while executing inside the god container.
 
 The god containers will be assigned random names, and **are not services** in the Swarm, but rather standalone containers.
@@ -60,7 +60,7 @@ The **command** attribute can be used to override the command (in Docker termino
 
 The **share** attribute is a boolean value that only makes sense to use when there are multiple replicas. When set to true, it specifies that the replicas should share the link that is attached to them. This means that the link attached to the service is instead connected to an invisible bridge and each replica is then connected to this new bridge with an "infinite capacity", 0 latency link. This forces all replicas to share the specified link. When share is set to false, the link attached to the service is duplicated for each replica, meaning each replica gets an identical but separate link. This attribute defaults to false.
 
-Finally the **supervisor** attribute is a boolean value that indicates that this service is a supervisor service. Supervisors are a plugin architecture for NEED that allow to extend experiment logic. 
+Finally the **supervisor** attribute is a boolean value that indicates that this service is a supervisor service. Supervisors are a plugin architecture for Kollaps that allow to extend experiment logic. 
 Examples of this are the provided dashboard and logger images.
 The **port** attribute indicates what port the supervisor should expose to the outside network, so that users can interact with a given supervisor even if the experiment runs on an isolated network. (Note that not all supervisors expose ports)
 
@@ -94,7 +94,7 @@ The **latency** attribute must be filled with an integer latency value specified
 
 The **network** attribute must be filled with the name of an already existing Docker network with Swarm scope, that must be available at all nodes in the Swarm cluster. Services attached to this link will be attached to the network it specifies.
 
-_It's important to note that in the current version of NEED, support for multiple networks is not yet implemented. This link attribute is present for supporting future developments._
+_It's important to note that in the current version of Kollaps, support for multiple networks is not yet implemented. This link attribute is present for supporting future developments._
 
 Optionally a link can also be specified with the following additional attributes,**drop**, **jitter** and **download**.
 
@@ -104,12 +104,12 @@ The **jitter** attribute should be filled with a float value indicating a standa
 
 Finally the **download** attribute indicates that the current link should be **bidirectional**, and should be filled with a bandwidth capacity in the same way as the upload attribute.
 The indicated capacity will be enforced to connections from dest to origin.
-It is important to note that internally to NEED, all links are unidirectional, so declaring a link with the **download** attribute will cause the creation of two identical links in opposite directions that share the same attributes except for the bandwidth capacity.
+It is important to note that internally in Kollaps, all links are unidirectional, so declaring a link with the **download** attribute will cause the creation of two identical links in opposite directions that share the same attributes except for the bandwidth capacity.
 
 # Full topology example:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
-<experiment boot="need:1.1">
+<experiment boot="kollaps:1.0">
         <services>
                 <service name="dashboard" image="warpenguin.no-ip.org/dashboard:1.0" supervisor="true" port="8088"/>
                 <service name="logger"  image="warpenguin.no-ip.org/logger:1.0" supervisor="true" />
