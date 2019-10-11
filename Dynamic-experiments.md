@@ -12,7 +12,7 @@ An example XML topology description with a dynamic section follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
-<experiment boot="need:1.1">
+<experiment boot="Kollaps:1.0">
         <services>
                 <service name="dashboard" image="warpenguin.no-ip.org/dashboard:1.0" supervisor="true" port="8088"/>
                 <service name="client1" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
@@ -89,7 +89,7 @@ To do so, create a ```<schedule>``` tag with the origin and the destination of a
 
 All of the properties of a link can be changed using the same attributes that are used in the declaration of a link.
 
-Please remember that NEED links are unidirectional, so for example, if you want to change the bandwidth of a given link at second 30.0 in both directions, the following is required:
+Please remember that Kollaps links are unidirectional, so for example, if you want to change the bandwidth of a given link at second 30.0 in both directions, the following is required:
 
 ```xml
 <schedule origin="client1" dest="s1" time="30.0" upload="100Mbps"/>
