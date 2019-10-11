@@ -1,18 +1,18 @@
 # Docker compose file
 
 The XML topology description has to be converted into a Docker Compose file for deployment on a Swarm cluster.
-The ```NEEDdeploymentGenerator``` command does just that, it accepts as argument an XML topology description and outputs to the standard output a Docker Compose file.
+The ```KollapsDeploymentGenerator``` command does just that, it accepts as argument an XML topology description and outputs to the standard output a Docker Compose file.
 
 The output Docker compose file can be customized to meet the requirements of deploying certain applications, like adding environment variables, attaching volumes, etc.
 
-You can modify/append almost any field that is allowed by the Docker Swarm Compose file specification, however, in order for NEED to work correctly some fields must not be modified.
+You can modify/append almost any field that is allowed by the Docker Swarm Compose file specification, however, in order for Kollaps to work correctly some fields must not be modified.
 
-A NEED output Docker Compose file looks like the following:
+A Kollaps output Docker Compose file looks like the following:
 ```yaml
 version: "3.3"
 services:
   bootstrapper:
-    image: need:1.1
+    image: kollaps:1.0
     command: ["-s", "a62c0e1f-a68e-4234-aa3e-f54d896e5c82"]
     deploy:
       mode: global
@@ -98,7 +98,7 @@ At the top level, the Compose file specifies **services**, **configs** and **net
 ## Services
 The services that were declared in the XML file have a 1:1 relationship with the services in the Docker Compose file.
 
-There is one extra service, the **bootstrapper**, which is responsible for launching NEED.
+There is one extra service, the **bootstrapper**, which is responsible for launching Kollaps.
 This service should not be modified.
 
 Also, you should not add more services.
@@ -118,13 +118,13 @@ The **hostname** property must not be modified.
 
 You can add more **labels** to the Compose file, but the UUID label must be present and set to true.
 
-The number of **replicas** must not be modified on the Compose file. (Otherwise NEED will not be aware of any extra replicas).
+The number of **replicas** must not be modified on the Compose file. (Otherwise Kollaps will not be aware of any extra replicas).
 
 The **endpoint_mode** must not be changed from dnsrr. (dnsrr is the only way to guarantee that emulation core instances can resolve all replicas of other services.)
 
 You can add more **environment** variables to the specification, however **NEED_UUID** must be present and unchanged.
 
-If your application needs to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a NEED container you can do ```$host server-$NEED_UUID``` to resolve the ip addresses of another service named server.
+If your application needs to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a Kollaps container you can do ```$host server-$NEED_UUID``` to resolve the ip addresses of another service named server.
 
 If you want to specify this within the XML description see the following example of a service declaration:
 ```xml
@@ -137,7 +137,7 @@ You can attach other networks to the container, however they will not be taken i
 ## Configs
 
 The Compose file specifies a single configuration file, **topology**, that should point to the topology description XML file on the machine that is deploying the experiment.
-This configuration must be present and named **topology**, otherwise NEED will be unable to perform the emulation.
+This configuration must be present and named **topology**, otherwise Kollaps will be unable to perform the emulation.
 
 You are free to add any other configs.
 
