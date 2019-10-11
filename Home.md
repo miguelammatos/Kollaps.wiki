@@ -1,6 +1,6 @@
-Welcome to the NEED wiki!
+Welcome to the Kollaps wiki!
 
-Check out how to get started with NEED in:
+Check out how to get started with Kollaps in:
 [[Installation and Usage|Installation-and-Usage]]
 
 Check out how to describe your own experiments in:
