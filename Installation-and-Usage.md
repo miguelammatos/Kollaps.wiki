@@ -30,7 +30,7 @@ $ docker build --rm -t kollaps:1.0 .
 ## How to use
 Some simple experiment examples are available in the examples folder.
 
-These experiments use images that are available in https://github.com/joaoneves792/NEED_Images
+These experiments use images that are available in https://github.com/miguelammatos/Kollaps_Images
 
 Before proceeding you should build all the images in the folder "samples/" of the above repo.
 
