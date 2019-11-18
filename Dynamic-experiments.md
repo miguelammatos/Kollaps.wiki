@@ -14,22 +14,27 @@ An example XML topology description with a dynamic section follows:
 <?xml version="1.0" encoding="UTF-8" ?>
 <experiment boot="Kollaps:1.0">
         <services>
-                <service name="dashboard" image="warpenguin.no-ip.org/dashboard:1.0" supervisor="true" port="8088"/>
-                <service name="client1" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client2" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client3" image="warpenguin.no-ip.org/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="server" image="warpenguin.no-ip.org/alpineserver:1.0" share="false" reuse="false"/>
+                <service name="dashboard" image="kollaps/dashboard:1.0" supervisor="true" port="8088"/>
+                <service name="client1" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
+                <service name="client2" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
+                <service name="client3" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
+                <service name="server" image="kollaps/alpineserver:1.0" share="false" reuse="false"/>
         </services>
         <bridges>
                 <bridge name="s1"/>
                 <bridge name="s2"/>
         </bridges>
         <links>
-                <link origin="client1" dest="s1" latency="10" upload="100Mbps" download="100Mbps" network="test_overlay"/>
-                <link origin="client2" dest="s1" latency="5" upload="100Mbps" download="100Mbps" network="test_overlay"/>
-                <link origin="client3" dest="s1" latency="5" upload="10Mbps" download="10Mbps" network="test_overlay"/>
-                <link origin="s1" dest="s2" latency="10" upload="50Mbps" download="50Mbps" network="test_overlay"/>
-                <link origin="s2" dest="server" latency="5" upload="100Mbps" download="100Mbps" network="test_overlay"/>
+                <link origin="client1" dest="s1" latency="10" upload="100Mbps" 
+                	download="100Mbps" network="test_overlay"/>
+                <link origin="client2" dest="s1" latency="5" upload="100Mbps" 
+                	download="100Mbps" network="test_overlay"/>
+                <link origin="client3" dest="s1" latency="5" upload="10Mbps" 
+                	download="10Mbps" network="test_overlay"/>
+                <link origin="s1" dest="s2" latency="10" upload="50Mbps" 
+                	download="50Mbps" network="test_overlay"/>
+                <link origin="s2" dest="server" latency="5" upload="100Mbps" 
+                	download="100Mbps" network="test_overlay"/>
         </links>
         <dynamic>
                 <schedule name="client1" time="0.0" action="join"/>
@@ -44,7 +49,8 @@ An example XML topology description with a dynamic section follows:
                 <schedule origin="s1" dest="client2" time="20.0" latency="10"/>
 
                 <schedule origin="client3" dest="s1" time="30.0" action="leave"/>
-                <schedule origin="client3" dest="s2" latency="10.0" upload="100Mbps" time="32.0" action="join"/>
+                <schedule origin="client3" dest="s2" latency="10.0" 
+                	upload="100Mbps" time="32.0" action="join"/>
                 <schedule name="s2" time="59.0" action="leave"/>
 
                 <schedule name="client1" time="60.0" action="crash"/>
