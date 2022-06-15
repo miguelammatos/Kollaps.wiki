@@ -13,82 +13,77 @@ version: "3.3"
 services:
   bootstrapper:
     image: kollaps:1.0
-    command: ["-s", "a62c0e1f-a68e-4234-aa3e-f54d896e5c82"]
+    command: ["-s", "4eed97ad-647b-4e63-867c-ba28454e1b61"]
     deploy:
       mode: global
     environment:
-      NEED_UUID: 'a62c0e1f-a68e-4234-aa3e-f54d896e5c82'
+      KOLLAPS_UUID: '4eed97ad-647b-4e63-867c-ba28454e1b61'
+      KOLLAPS_ORCHESTRATOR: swarm
+      NUMBER_OF_GODS: 1
+      POOL_PERIOD: 0.05
+      MAX_FLOW_AGE: 2
     labels:
-      boota62c0e1f-a68e-4234-aa3e-f54d896e5c82: "true"
+      boot4eed97ad-647b-4e63-867c-ba28454e1b61: "true"
     volumes:
+      - '/lib/modules:/lib/modules/'
+      - '/usr/src:/usr/src/'
+      - '/sys/:/sys/'
+      - '/home/sebasamaro/bolsa/kollaps-private/examples/iperf3/linklevel.xml:/topology.xml'
       - type: bind
         source: /var/run/docker.sock
         target: /var/run/docker.sock
-    configs:
-      - source: topology
-        target: /topology.xml
-        uid: '0'
-        gid: '0'
-        mode: 0555
     networks:
-      - NEEDnet
+      - KollapsNet
 
-  dashboard-a62c0e1f-a68e-4234-aa3e-f54d896e5c82:
-    image: warpenguin.no-ip.org/dashboard:1.0
+  dashboard-4eed97ad-647b-4e63-867c-ba28454e1b61:
+    image: kollaps/dashboard:1.0
     ports:
       - "8088:8088"
     hostname: dashboard
     deploy:
       replicas: 1
     environment:
-      NEED_UUID: 'a62c0e1f-a68e-4234-aa3e-f54d896e5c82'
-    configs:
-      - source: topology
-        target: /topology.xml
-        uid: '0'
-        gid: '0'
-        mode: 0555
+      KOLLAPS_UUID: '4eed97ad-647b-4e63-867c-ba28454e1b61'
+      KOLLAPS_ORCHESTRATOR: swarm
     networks:
-      - NEEDnet
+      - KollapsNet
       - outside
 
-  client-a62c0e1f-a68e-4234-aa3e-f54d896e5c82:
-    image: warpenguin.no-ip.org/alpineclient:1.0
-    entrypoint: ["/bin/sh", "-c", "mkfifo /tmp/NEED_hang; exec /bin/sh <> /tmp/NEED_hang #"]
-    command: ['server', '0', '0']
+  client1-4eed97ad-647b-4e63-867c-ba28454e1b61:
+    image: kollaps/iperf3-client:1.0
+    entrypoint: ["/bin/sh", "-c", "mkfifo /tmp/Kollaps_hang; exec /bin/sh <> /tmp/Kollaps_hang #"]
+    command: ['server','1']
     hostname: client1
     labels:
-      a62c0e1f-a68e-4234-aa3e-f54d896e5c82: "true"
+      4eed97ad-647b-4e63-867c-ba28454e1b61: "true"
     deploy:
-      replicas: 3
+      replicas: 1
       endpoint_mode: dnsrr
     environment:
-      NEED_UUID: 'a62c0e1f-a68e-4234-aa3e-f54d896e5c82'
+      KOLLAPS_UUID: '4eed97ad-647b-4e63-867c-ba28454e1b61'
+      KOLLAPS_ORCHESTRATOR: swarm
     networks:
-      - NEEDnet
- 
-  server-a62c0e1f-a68e-4234-aa3e-f54d896e5c82:
-    image: warpenguin.no-ip.org/alpineserver:1.0
-    entrypoint: ["/bin/sh", "-c", "mkfifo /tmp/NEED_hang; exec /bin/sh <> /tmp/NEED_hang #"]
+      - KollapsNet
+
+  server-4eed97ad-647b-4e63-867c-ba28454e1b61:
+    image: kollaps/iperf3-server:1.0
+    entrypoint: ["/bin/sh", "-c", "mkfifo /tmp/Kollaps_hang; exec /bin/sh <> /tmp/Kollaps_hang #"]
     hostname: server
     labels:
-      a62c0e1f-a68e-4234-aa3e-f54d896e5c82: "true"
+      4eed97ad-647b-4e63-867c-ba28454e1b61: "true"
     deploy:
-      replicas: 3
+      replicas: 1
       endpoint_mode: dnsrr
     environment:
-      NEED_UUID: 'a62c0e1f-a68e-4234-aa3e-f54d896e5c82'
+      KOLLAPS_UUID: '4eed97ad-647b-4e63-867c-ba28454e1b61'
+      KOLLAPS_ORCHESTRATOR: swarm
     networks:
-      - NEEDnet
-
-configs:
-  topology:
-    file: topology5.xml
+      - KollapsNet
 
 networks:
-  NEEDnet:
+  KollapsNet:
     external:
-      name: test_overlay
+      name: kollaps_network
   outside:
     driver: overlay
 ```
@@ -122,13 +117,13 @@ The number of **replicas** must not be modified on the Compose file. (Otherwise 
 
 The **endpoint_mode** must not be changed from dnsrr. (dnsrr is the only way to guarantee that emulation core instances can resolve all replicas of other services.)
 
-You can add more **environment** variables to the specification, however **NEED_UUID** must be present and unchanged.
+You can add more **environment** variables to the specification, however **KOLLAPS_UUID** must be present and unchanged.
 
-If your application needs to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a Kollaps container you can do ```$host server-$NEED_UUID``` to resolve the ip addresses of another service named server.
+If your application needs to reach other replicas they can be resolved by attaching this UUID to the hostname, for example from within a Kollaps container you can do ```$host server-$KOLLAPS_UUID``` to resolve the ip addresses of another service named server.
 
 If you want to specify this within the XML description see the following example of a service declaration:
 ```xml
-<service name="client1" image="alpine:edge" command="['ping', 'client3-$$NEED_UUID']"/>
+<service name="client1" image="ping" command="['ping', 'client3-$$KOLLAPS_UUID']"/>
 ```
 
 The **networks** configuration must include **NEEDnet**.
@@ -143,9 +138,9 @@ You are free to add any other configs.
 
 ## Networks
 
-The Compose file declares two networks, **NEEDnet** and **outside**.
+The Compose file declares two networks, **KollapsNet** and **outside**.
 
-**NEEDnet** is an external network (it must already exist in the Docker Swarm, prior to deployment), and is the network that is attached to all containers in the experiment.
+**KollapsNet** is an external network (it must already exist in the Docker Swarm, prior to deployment), and is the network that is attached to all containers in the experiment.
 
 **outside** is an overlay network created automatically during the deployment, and is attached to all **supervisor** services, ensuring that they can be reachable from the outside. (e.g. that you can access the dashboard from your local computer)
 

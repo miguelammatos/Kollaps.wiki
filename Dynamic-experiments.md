@@ -15,10 +15,10 @@ An example XML topology description with a dynamic section follows:
 <experiment boot="Kollaps:1.0">
         <services>
                 <service name="dashboard" image="kollaps/dashboard:1.0" supervisor="true" port="8088"/>
-                <service name="client1" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client2" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="client3" image="kollaps/alpineclient:1.0" command="['server', '0', '0']"/>
-                <service name="server" image="kollaps/alpineserver:1.0" share="false" reuse="false"/>
+                <service name="client1" image="kollaps/iperf3-client:1.0" command="['server', '0', '0']"/>
+                <service name="client2" image="kollaps/iperf3-client:1.0" command="['server', '0', '0']"/>
+                <service name="client3" image="kollaps/iperf3-client:1.0" command="['server', '0', '0']"/>
+                <service name="server" image="kollaps/iperf3-server:1.0" share="false" reuse="false"/>
         </services>
         <bridges>
                 <bridge name="s1"/>

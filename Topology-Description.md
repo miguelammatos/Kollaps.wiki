@@ -64,6 +64,8 @@ Finally the **supervisor** attribute is a boolean value that indicates that this
 Examples of this are the provided dashboard and logger images.
 The **port** attribute indicates what port the supervisor should expose to the outside network, so that users can interact with a given supervisor even if the experiment runs on an isolated network. (Note that not all supervisors expose ports)
 
+With Kollaps 2.0 we added the **activepaths** attribute which can be set to specify what other services we need to shape traffic to, this attribute helps in deployment time in topologies with thousands of containers in situations where all paths do not need to be shapped.
+
 **Services declaration example:**
 ```xml
 <services>
