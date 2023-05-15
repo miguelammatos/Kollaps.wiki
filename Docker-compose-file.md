@@ -12,7 +12,7 @@ A Kollaps output Docker Compose file looks like the following:
 version: "3.3"
 services:
   bootstrapper:
-    image: kollaps:1.0
+    image: kollaps:2.0
     command: ["-s", "4eed97ad-647b-4e63-867c-ba28454e1b61"]
     deploy:
       mode: global
